@@ -692,7 +692,24 @@ function addChatMessage(role, content) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `chat-message ${role}`;
     
-    const icon = role === 'user' ? '👤' : '🤖';
+    // Get current selected role for user messages
+    let icon;
+    if (role === 'user') {
+        const roleSelect = document.getElementById('roleSelect');
+        const selectedRole = roleSelect ? roleSelect.value : 'analyst';
+        
+        // Map role to icon
+        const roleIcons = {
+            'analyst': '📊',
+            'operator': '🛠️',
+            'planner': '📋',
+            'user': '👤'
+        };
+        icon = roleIcons[selectedRole] || '👤';
+    } else {
+        icon = '🤖';
+    }
+    
     messageDiv.innerHTML = `
         <div class="message-icon">${icon}</div>
         <div class="message-content">${content}</div>
@@ -1537,9 +1554,21 @@ function generateRetrievalResults(query, spatial, temporal) {
         });
     });
     
-    // If no results after filtering, provide feedback
+    // If no results after filtering, use fuzzy matching to ensure at least 1-2 results
     if (foundTemplates.length === 0) {
-        return [];
+        console.log('⚠️ No exact matches, applying fuzzy matching...');
+        
+        // Relax filters and pick from generic results
+        const fuzzyResults = genericResults.filter(template => {
+            return allowedLocations.includes(template.location) || template.location === 'All Zones';
+        });
+        
+        // If still no results, return at least 1-2 generic results regardless of filters
+        if (fuzzyResults.length === 0) {
+            foundTemplates = genericResults.slice(0, 2);
+        } else {
+            foundTemplates = fuzzyResults.slice(0, Math.min(2, fuzzyResults.length));
+        }
     }
     
     // Calculate relevance scores based on query match
