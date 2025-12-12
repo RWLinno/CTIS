@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTIS Demo Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .demo-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .demo-card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .demo-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .demo-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .demo-features li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .demo-features li i {
+            color: #667eea;
+            margin-right: 10px;
+        }
+
+        .launch-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .launch-btn:hover {
+            opacity: 0.9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .badge-new {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-beta {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-network-wired"></i> CTIS Demo Portal</h1>
+            <p>Connected Transportation Information System - Interactive Demonstrations</p>
+        </div>
+
+        <div class="demo-grid">
+            <!-- Resource Scheduling Demo -->
+            <a href="index_resource.html" class="demo-card">
+                <div class="demo-icon">♻️🔌🚲</div>
+                <span class="status-badge badge-new">NEW</span>
+                <h2>Public Resource Allocation</h2>
+                <p><em>From Resource Allocation to Smarter Urban Futures</em></p>
+                <p>Intelligent allocation of public resources based on real-time people flow patterns</p>
+                <ul class="demo-features">
+                    <li><i class="fas fa-check-circle"></i> Uniform grid heatmap (50x50)</li>
+                    <li><i class="fas fa-check-circle"></i> Multi-resource management</li>
+                    <li><i class="fas fa-check-circle"></i> Dynamic allocation algorithm</li>
+                    <li><i class="fas fa-check-circle"></i> 48-hour time series</li>
+                    <li><i class="fas fa-check-circle"></i> Traffic flow forecasting</li>
+                </ul>
+                <span class="launch-btn">Launch Demo <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <!-- Last-mile Delivery Demo -->
+            <a href="index.html" class="demo-card">
+                <div class="demo-icon">📦🚚🏠</div>
+                <span class="status-badge badge-beta">BETA</span>
+                <h2>Last-mile Delivery</h2>
+                <p>End-to-end delivery logistics optimization with pickup and delivery points</p>
+                <ul class="demo-features">
+                    <li><i class="fas fa-check-circle"></i> Real-time tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Route optimization</li>
+                    <li><i class="fas fa-check-circle"></i> Multi-courier management</li>
+                    <li><i class="fas fa-check-circle"></i> Demand prediction</li>
+                    <li><i class="fas fa-check-circle"></i> Performance analytics</li>
+                </ul>
+                <span class="launch-btn">Launch Demo <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>
+                <strong>CTIS Project</strong> © 2025 HKUST(GZ)<br>
+                Team: Weilin Ruan, Ziyu Zhou, Songxin, Yiming Huang<br>
+                <a href="https://github.com/your-repo" target="_blank">
+                    <i class="fab fa-github"></i> View on GitHub
+                </a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -31,7 +31,7 @@ body {
 /* Navigation Bar */
 .navbar {
     background: white;
-    padding: 15px 30px;
+    padding: 12px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,7 +42,14 @@ body {
 .nav-left {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.nav-text {
+    flex: 1;
+    min-width: 0;
 }
 
 .logo-container {
@@ -58,15 +65,25 @@ body {
 
 .navbar h1 {
     color: var(--primary-color);
-    font-size: 1.8em;
+    font-size: 1.6em;
     margin: 0;
+    white-space: nowrap;
 }
 
 .navbar h2 {
     color: var(--gray);
-    font-size: 1em;
+    font-size: 0.95em;
     font-weight: normal;
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-text p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .nav-right {
@@ -151,12 +168,14 @@ body {
     position: absolute;
     top: 20px;
     left: 20px;
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
     padding: 20px;
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     min-width: 300px;
     z-index: 1000; /* 提高z-index确保显示在上层 */
+    opacity: 0.9;
 }
 
 .control-group {
@@ -225,21 +244,81 @@ body {
     position: absolute;
     bottom: 20px;
     right: 20px;
-    background: white;
-    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 12px;
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
-    min-width: 200px;
-    z-index: 1000; /* 提高z-index确保显示在上层 */
-    max-height: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    min-width: 150px;
+    max-width: 300px;
+    z-index: 1000;
+    max-height: 500px;
     overflow-y: auto;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    opacity: 0.9;
+}
+
+.legend-container.hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+    transform: translateX(20px);
+}
+
+.legend-container.minimized {
+    max-height: 50px;
+    overflow: hidden;
+}
+
+.legend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
 }
 
 .legend-container h4 {
-    margin-bottom: 15px;
+    margin: 0;
     color: var(--dark);
-    border-bottom: 2px solid var(--primary-color);
-    padding-bottom: 8px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.legend-toggle-btn {
+    background: rgba(103, 126, 234, 0.1);
+    border: 1px solid rgba(103, 126, 234, 0.3);
+    border-radius: 4px;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 5px 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-toggle-btn:hover {
+    background: rgba(103, 126, 234, 0.2);
+    color: var(--secondary-color);
+}
+
+.legend-toggle-btn i {
+    transition: transform 0.3s ease;
+}
+
+.legend-container.minimized .legend-toggle-btn i {
+    transform: rotate(180deg);
+}
+
+.legend-content {
+    transition: opacity 0.3s ease;
+}
+
+.legend-container.minimized .legend-content {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
 }
 
 .legend-items {
@@ -249,8 +328,9 @@ body {
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 0.85em;
 }
 
 .marker {
@@ -282,11 +362,11 @@ body {
 }
 
 .legend-section h5 {
-    font-size: 0.85em;
+    font-size: 0.75em;
     color: var(--gray);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
 
 .line {
